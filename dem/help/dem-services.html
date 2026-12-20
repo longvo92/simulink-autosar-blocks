@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DEM service blocks · Block help</title>
+  <style>
+    :root { color-scheme: light; --ink: #193436; --muted: #52696b; --accent: #17665e; --line: #dce5e2; --paper: #f4f6f3; }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 28px; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.65 "Segoe UI", Arial, sans-serif; }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    a:hover { color: #0e4943; }
+    a:focus-visible { outline: 3px solid #bd762f; outline-offset: 5px; border-radius: 2px; }
+    .shell { max-width: 1240px; margin: auto; display: grid; grid-template-columns: 230px minmax(0, 1fr); }
+    .sidebar { padding: 44px 28px; position: sticky; top: 0; height: 100vh; overflow-y: auto; border-right: 1px solid var(--line); }
+    .brand { font-size: 13px; font-weight: 700; letter-spacing: .04em; line-height: 1.5; }
+    .brand span { display: block; font-weight: 400; color: var(--muted); letter-spacing: 0; }
+    .nav-label, .eyebrow { font-size: 11px; text-transform: uppercase; font-weight: 700; letter-spacing: .13em; }
+    .nav-label { color: var(--muted); margin: 36px 0 12px; }
+    nav a { display: block; padding: 7px 0; color: var(--muted); text-decoration: none; font-size: 13px; }
+    nav a:hover { color: var(--accent); text-decoration: underline; }
+    nav .sub { padding-left: 13px; border-left: 2px solid var(--line); font-size: 12px; }
+    .sidebar-note { color: var(--muted); font-size: 12px; margin-top: 36px; }
+    main { min-width: 0; padding: 44px 48px 36px; }
+    .hero { padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+    .eyebrow { color: var(--accent); margin: 0 0 14px; }
+    h1 { margin: 0 0 14px; font-size: clamp(30px, 4vw, 44px); line-height: 1.15; letter-spacing: -.045em; font-weight: 650; }
+    .lead { max-width: 590px; color: var(--muted); font-size: 17px; margin: 0 0 22px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag { display: inline-block; border: 1px solid var(--line); border-radius: 5px; padding: 3px 9px; color: var(--muted); font-size: 11px; font-weight: 600; background: #fff; }
+    section { margin-top: 36px; scroll-margin-top: 28px; }
+    .section-heading { display: flex; gap: 13px; align-items: baseline; margin-bottom: 15px; }
+    .number { font-size: 12px; color: var(--accent); font-weight: 700; }
+    h2 { font-size: 23px; letter-spacing: -.025em; margin: 0; font-weight: 650; }
+    h3 { font-size: 18px; letter-spacing: -.015em; margin: 0 0 8px; }
+    p { margin: 0 0 14px; }
+    .card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 24px; margin-top: 14px; scroll-margin-top: 28px; }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; margin-bottom: 10px; }
+    .block-id { color: var(--muted); font: 12px/1.6 Consolas, "Courier New", monospace; overflow-wrap: anywhere; }
+    .card .tag { white-space: nowrap; background: #edf5f1; border-color: #d5e6de; color: #225c50; }
+    .detail { color: var(--muted); font-size: 13px; margin-bottom: 0; }
+    code { font: .88em/1.6 Consolas, "Courier New", monospace; background: #edf1ee; border-radius: 4px; padding: 2px 5px; overflow-wrap: anywhere; }
+    pre { background: #193436; color: #eff7f2; border-radius: 7px; padding: 17px 20px; overflow-x: auto; margin: 16px 0; font-size: 13px; }
+    pre code { background: none; padding: 0; color: inherit; overflow-wrap: normal; }
+    .note { border-left: 3px solid var(--accent); background: #e8f0eb; padding: 15px 18px; border-radius: 0 6px 6px 0; margin-top: 18px; font-size: 13px; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
+    th { background: #eaf0eb; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; font-weight: 700; }
+    th, td { padding: 13px 16px; vertical-align: top; border-bottom: 1px solid var(--line); }
+    tr:last-child td { border-bottom: 0; }
+    td:first-child { font-weight: 600; }
+    ol { padding-left: 21px; }
+    li { padding-left: 3px; margin-bottom: 10px; }
+    .about { border-top: 1px solid var(--line); padding-top: 24px; }
+    .about h2 { font-size: 18px; margin-bottom: 12px; }
+    .credits { display: flex; flex-wrap: wrap; gap: 12px 32px; color: var(--muted); font-size: 13px; }
+    .credits strong { color: var(--ink); }
+    .about p { font-size: 12px; color: var(--muted); margin-top: 16px; }
+    @media (max-width: 760px) {
+      .shell { display: block; }
+      .sidebar { position: static; height: auto; padding: 22px 24px; border-right: 0; border-bottom: 1px solid var(--line); }
+      .nav-label, .sidebar-note { display: none; }
+      nav { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 12px; }
+      nav .sub { display: none; }
+      main { padding: 30px 24px; }
+      .card { padding: 20px; }
+      .card-top { flex-direction: column; gap: 8px; }
+    }
+    @media print {
+      .shell { display: block; }
+      .sidebar { display: none; }
+      main { padding: 0; }
+      body { background: #fff; font-size: 11pt; }
+      .card, .note, pre, tr { break-inside: avoid; }
+      pre { white-space: pre-wrap; color: #193436; border: 1px solid var(--line); background: #fff; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">SIMULINK / AUTOSAR<span>Block reference</span></div>
+      <div class="nav-label">Diagnostic services</div>
+      <nav aria-label="On this page">
+        <a href="#overview">Overview</a>
+        <a href="#blocks">Choose a block</a>
+        <a class="sub" href="#get-event-failed">Get event failed · 4.3+</a>
+        <a class="sub" href="#get-event-failed-r42">Get event failed · 4.2</a>
+        <a class="sub" href="#set-event-status">Set event status</a>
+        <a href="#parameters">Mask parameters</a>
+        <a href="#mapping">AUTOSAR mapping</a>
+        <a href="#simulation">Simulation</a>
+        <a href="#about">About &amp; author</a>
+      </nav>
+      <p class="sidebar-note">DEM service blocks<br>Local help · R2024a+</p>
+    </aside>
+    <main id="overview">
+      <header class="hero">
+        <p class="eyebrow">AUTOSAR Classic / Diagnostic Event Manager</p>
+        <h1>DEM service blocks</h1>
+        <p class="lead">Report an event. Read its failed state.<br>A small, focused library for diagnostic service calls.</p>
+        <div class="tags"><span class="tag">MATLAB &amp; Simulink R2024a+</span><span class="tag">AUTOSAR 4.2 / 4.3+ / R22-11</span></div>
+      </header>
+
+      <section id="blocks" aria-labelledby="blocks-title">
+        <div class="section-heading"><span class="number">01</span><h2 id="blocks-title">Choose a block</h2></div>
+        <article class="card" id="get-event-failed" aria-labelledby="query-title">
+          <div class="card-top"><div><h3 id="query-title">Get event failed</h3><div class="block-id">DEM_GetEventFailed</div></div><span class="tag">4.3+ / R22-11</span></div>
+          <p>Calls <code>DiagnosticInfo.GetEventUdsStatus</code> and extracts bit 0 (<code>TestFailed</code>) as a boolean.</p>
+          <p class="detail"><strong>Outputs</strong> &nbsp; <code>EventFailed</code> boolean · <code>ERR</code> uint8<br><strong>Timing</strong> &nbsp; Inherited or a positive period in seconds.</p>
+        </article>
+        <article class="card" id="get-event-failed-r42" aria-labelledby="r42-title">
+          <div class="card-top"><div><h3 id="r42-title">Get event failed</h3><div class="block-id">DEM_GetEventFailed_R42</div></div><span class="tag">4.2</span></div>
+          <p>Calls <code>DiagnosticInfo.GetEventFailed</code> and returns the native boolean result.</p>
+          <p class="detail"><strong>Outputs</strong> &nbsp; <code>EventFailed</code> boolean · <code>ERR</code> uint8<br><strong>Timing</strong> &nbsp; Inherited or a positive period in seconds.</p>
+        </article>
+        <article class="card" id="set-event-status" aria-labelledby="report-title">
+          <div class="card-top"><div><h3 id="report-title">Set event status</h3><div class="block-id">DEM_SetEventStatus</div></div><span class="tag">All supported releases</span></div>
+          <p>Calls <code>DiagnosticMonitor.SetEventStatus</code> on every sample hit. Passes <code>EventStatus</code> through unchanged.</p>
+          <p class="detail"><strong>Input</strong> &nbsp; Scalar uint8 or integer enum; <code>0</code> = PASSED, <code>1</code> = FAILED.<br><strong>Output</strong> &nbsp; <code>ERR</code> uint8 · Timing follows the input or runnable.</p>
+        </article>
+        <div class="note"><strong>Check the return value.</strong> <code>ERR = 0</code> means <code>E_OK</code>. Use <code>EventFailed</code> only when the call succeeds. Choose the query operation your Dem provides; some vendors retain <code>GetEventFailed</code> in later releases.</div>
+      </section>
+
+      <section id="parameters" aria-labelledby="parameters-title">
+        <div class="section-heading"><span class="number">02</span><h2 id="parameters-title">Mask parameters</h2></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th scope="col">Parameter</th><th scope="col">How to set it</th></tr></thead>
+          <tbody>
+            <tr><td>Client port name</td><td>Your mapped AUTOSAR client port; a valid MATLAB identifier. The block appends its operation: <code>&lt;Port&gt;_&lt;Operation&gt;</code>. Leave enough room for this suffix.</td></tr>
+            <tr><td>EventStatus specification</td><td>SetEventStatus only. A scalar type example such as <code>uint8(0)</code> or <code>MyStatusEnum(0)</code>. Defines the argument type; the input signal supplies the reported value.</td></tr>
+            <tr><td>Sample time (s)</td><td>Queries: <code>-1</code> (inherited, default) or a positive period. SetEventStatus: fixed at <code>-1</code>.</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section id="mapping" aria-labelledby="mapping-title">
+        <div class="section-heading"><span class="number">03</span><h2 id="mapping-title">AUTOSAR mapping</h2></div>
+        <p>In your component's AUTOSAR Code Mappings, map each function to the matching client port and operation.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th scope="col">Operation</th><th scope="col">Interface</th><th scope="col">Arguments</th></tr></thead>
+          <tbody>
+            <tr><td>GetEventUdsStatus</td><td>DiagnosticInfo</td><td>UDSStatusByte: Out<br>ERR: Error</td></tr>
+            <tr><td>GetEventFailed</td><td>DiagnosticInfo</td><td>EventFailed: Out<br>ERR: Error</td></tr>
+            <tr><td>SetEventStatus</td><td>DiagnosticMonitor</td><td>EventStatus: In<br>ERR: Error</td></tr>
+          </tbody>
+        </table></div>
+        <p class="detail" style="margin-top: 14px">Example: the 4.2 query with client port <code>DiagnosticInfo_MyEvent</code> generates:</p>
+        <pre><code>Rte_Call_DiagnosticInfo_MyEvent_GetEventFailed(&amp;EventFailed);</code></pre>
+        <p class="detail">Select the AUTOSAR schema on the component model. AUTOSAR Blockset and Embedded Coder are required for AUTOSAR mapping and code generation.</p>
+      </section>
+
+      <section id="simulation" aria-labelledby="simulation-title">
+        <div class="section-heading"><span class="number">04</span><h2 id="simulation-title">Run in Simulink</h2></div>
+        <ol>
+          <li>From the repository folder, run <code>setup_blocks</code>, then <code>open_dem_services</code>.</li>
+          <li>Copy a block into your model and set its client port name.</li>
+          <li>Provide a Simulink Function with the same function name and argument types, or a service implementation.</li>
+        </ol>
+        <div class="note"><strong>Keep the library together.</strong> The masks need the MATLAB helpers and this help folder beside <code>DemServiceBlocks.slx</code>.</div>
+      </section>
+
+      <section class="about" id="about" aria-labelledby="about-title">
+        <h2 id="about-title">About this library</h2>
+        <div class="credits"><span><strong>Author</strong> &nbsp; Long Vo Thien</span><span><strong>License</strong> &nbsp; <a href="../../LICENSE">MIT</a></span><span><a href="../../README.md">Repository guide</a></span></div>
+        <p>Simulink AUTOSAR blocks · DEM service library<br>Simulation with stub services and AUTOSAR 4.2 / 4.4 code generation were checked in R2024a. Real Dem and ECU integration have not been tested.</p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
