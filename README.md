@@ -10,7 +10,7 @@ Simulink library blocks for AUTOSAR Classic software components. Each library ha
 
 Requires MATLAB and Simulink R2024a or later. AUTOSAR Blockset and Embedded Coder are needed to map the calls and generate AUTOSAR code.
 
-1. Download or clone this repository. Keep the files in `dem/` together: the block masks call the `.m` files next to the library.
+1. Download or clone this repository. Keep `dem/` and its `help/` subfolder together: the masks use the MATLAB helpers and local help beside the library.
 2. In MATLAB, go to the repository folder and run:
 
    ```matlab
@@ -19,6 +19,8 @@ Requires MATLAB and Simulink R2024a or later. AUTOSAR Blockset and Embedded Code
    ```
 
 3. Drag a block into your model and set **Client port name** in its mask.
+
+Click **Help** in a block mask for its block reference, parameter guidance, AUTOSAR mapping and author information. You can also open the [local block reference](dem/help/dem-services.html) directly in a browser; it works offline.
 
 ## DEM blocks
 
